@@ -1,0 +1,282 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>BHay-Nap | Boarding House Finder</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet"
+href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+</head>
+<body>
+
+<header class="navbar">
+    <div class="logo">🏠 BHay-<span>Nap</span></div>
+
+    <nav>
+        <a href="#home">Home</a>
+        <a href="#boarding">Boarding Houses</a>
+        <a href="#about">About</a>
+    </nav>
+
+    <div class="nav-actions">
+        <button class="btn-outline" onclick="openLogin()">Log In</button>
+        <button class="btn-primary" onclick="openSignup()">Sign Up</button>
+        <span id="userDisplay"></span>
+        <button id="logoutBtn" class="btn-outline hidden" onclick="logout()">Log Out</button>
+    </div>
+</header>
+
+<section class="hero" id="home">
+    <div class="hero-content">
+        <span class="tag">YOUR STUDENT HOUSING GUIDE</span>
+        <h1>Find a place to call <span>home.</span></h1>
+        <p>
+            Discover affordable boarding houses and rooms near your school.
+            Find a space that fits your budget and your lifestyle.
+        </p>
+
+        <div class="hero-search">
+            <input id="searchInput" type="text"
+                placeholder="Search boarding house or location...">
+
+            <input id="rentInput" type="number"
+                placeholder="Desired monthly rent (₱)">
+
+            <button onclick="applyFilters()">Search</button>
+        </div>
+
+        <div class="hero-info">
+            ✦ Affordable rooms
+            ✦ Student-friendly spaces
+            ✦ Easy searching
+        </div>
+    </div>
+
+    <div class="hero-image">
+        <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQt19HPxIecBA0vaI3vWYBNju9rpvHhqHI1dvq47-crqw&s=10"
+             alt="Comfortable modern room">
+    </div>
+</section>
+
+<section class="features">
+    <div class="feature">
+        <div class="feature-icon">🔎</div>
+        <h3>Easy Search</h3>
+        <p>Find rooms by location or boarding house name.</p>
+    </div>
+
+    <div class="feature">
+        <div class="feature-icon">💰</div>
+        <h3>Budget Friendly</h3>
+        <p>Search based on the rent you can afford.</p>
+    </div>
+</section>
+
+<section class="boarding-section" id="boarding">
+
+    <div class="section-heading">
+        <div>
+            <span class="tag">EXPLORE ACCOMMODATIONS</span>
+            <h2>Find your perfect space</h2>
+            <p>Browse available boarding houses and find your next home.</p>
+        </div>
+    </div>
+
+    <div class="filters">
+        <select id="roomFilter" onchange="applyFilters()">
+            <option value="all">All Room Types</option>
+            <option value="Single Room">Single Room</option>
+            <option value="Shared Room">Shared Room</option>
+            <option value="Bed Space">Bed Space</option>
+        </select>
+
+        <select id="sortFilter" onchange="applyFilters()">
+            <option value="default">Sort By</option>
+            <option value="low">Lowest Price</option>
+            <option value="high">Highest Price</option>
+        </select>
+
+        <button class="btn-outline" onclick="resetFilters()">Reset Filters</button>
+    </div>
+
+    <div id="listingCount" class="listing-count"></div>
+
+    <div class="listing-grid" id="listingGrid"></div>
+
+</section>
+
+<section class="about-section" id="about">
+    <div>
+        <span class="tag">ABOUT BHay-Nap</span>
+        <h2>Finding a room shouldn't be difficult.</h2>
+        <p>
+            BHay-Nap is a boarding house finder designed to help students
+            discover affordable accommodations without wasting time searching
+            through different places. Our goal is to make finding a room
+            easier, more convenient, and budget-friendly.
+        </p>
+    </div>
+    <div class="about-box">
+        <h3>Find your space.</h3>
+        <p>Fit your budget. Feel at home.</p>
+    </div>
+</section>
+
+<footer>
+    <div class="logo">🏠 BHay-Nap</div>
+    <p>Find your space. Fit your budget. Feel at home.</p>
+    <p>© 2026 BHay-Nap Boarding House Finder</p>
+</footer>
+
+<!-- HOUSE DETAILS MODAL -->
+<div class="modal" id="detailsModal">
+    <div class="modal-content large-modal">
+        <button class="close-btn" onclick="closeModal('detailsModal')">✕</button>
+        <div id="detailsContent"></div>
+    </div>
+</div>
+
+
+<!-- LOGIN MODAL -->
+<div class="modal" id="loginModal">
+    <div class="modal-content auth-modal">
+
+        <button class="close-btn"
+            onclick="closeModal('loginModal')">✕</button>
+
+        <h2>Welcome Back!</h2>
+        <p>Log in to your BHay-Nap account.</p>
+
+        <form onsubmit="login(event)">
+
+            <label>Email</label>
+            <div class="icon-input">
+                <i class="fa-solid fa-user"></i>
+
+                <input type="email"
+                    id="loginEmail"
+                    placeholder="Enter your email"
+                    required>
+            </div>
+
+            <label>Password</label>
+            <div class="icon-input">
+                <i class="fa-solid fa-lock"></i>
+
+                <input type="password"
+                    id="loginPassword"
+                    placeholder="Enter your password"
+                    required>
+
+                <button type="button"
+                    class="toggle-password"
+                    onclick="togglePassword('loginPassword', this)"
+                    aria-label="Show password">
+
+                    <i class="fa-solid fa-eye"></i>
+                </button>
+            </div>
+
+            <button class="btn-primary full-btn"
+                type="submit">
+                Log In
+            </button>
+
+        </form>
+
+        <p class="auth-switch">
+            Don't have an account?
+            <a href="#"
+                onclick="switchModal('loginModal','signupModal')">
+                Sign Up
+            </a>
+        </p>
+
+    </div>
+</div>
+
+
+
+<!-- SIGNUP MODAL -->
+<div class="modal" id="signupModal">
+    <div class="modal-content auth-modal">
+
+        <button class="close-btn"
+            onclick="closeModal('signupModal')">✕</button>
+
+        <h2>Create an Account</h2>
+        <p>Join BHay-Nap and find your next home.</p>
+
+        <form onsubmit="signup(event)">
+
+            <label>Full Name</label>
+            <div class="icon-input">
+                <i class="fa-solid fa-user"></i>
+
+                <input type="text"
+                    id="signupName"
+                    placeholder=""
+                    required>
+            </div>
+
+            <label>Email</label>
+            <div class="icon-input">
+                <i class="fa-solid fa-envelope"></i>
+
+                <input type="email"
+                    id="signupEmail"
+                    placeholder=""
+                    required>
+            </div>
+
+            <label>Password</label>
+            <div class="icon-input">
+                <i class="fa-solid fa-lock"></i>
+
+                <input type="password"
+                    id="signupPassword"
+                    placeholder="At least 6 characters"
+                    minlength="6"
+                    required>
+
+                <button type="button"
+                    class="toggle-password"
+                    onclick="togglePassword('signupPassword', this)"
+                    aria-label="Show password">
+
+                    <i class="fa-solid fa-eye"></i>
+                </button>
+            </div>
+
+            <button class="btn-primary full-btn"
+                type="submit">
+                Create Account
+            </button>
+
+        </form>
+
+        <p class="auth-switch">
+            Already have an account?
+            <a href="#"
+                onclick="switchModal('signupModal','loginModal')">
+                Log In
+            </a>
+        </p>
+
+    </div>
+</div>
+
+
+<!-- CONTACT MODAL -->
+<div class="modal" id="contactModal">
+    <div class="modal-content auth-modal">
+        <button class="close-btn" onclick="closeModal('contactModal')">✕</button>
+        <div id="contactContent"></div>
+    </div>
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>
